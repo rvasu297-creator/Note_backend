@@ -90,6 +90,7 @@ WSGI_APPLICATION = 'noteproject.wsgi.application'
 #     }
 # }
 
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
@@ -100,7 +101,10 @@ DATABASES = {
         "PORT": os.getenv("DB_PORT", "4000"),
         "OPTIONS": {
             "ssl": {
-                "ca": str(BASE_DIR / "certs" / "ca.pem")
+                "ca": os.getenv(
+                    "DB_SSL_CA",
+                    str(BASE_DIR / "certs" / "ca.pem")
+                )
             }
         },
         "CONN_MAX_AGE": 600,
